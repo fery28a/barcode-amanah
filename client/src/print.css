@@ -1,0 +1,66 @@
+/* src/print.css */
+
+/* CSS ini hanya akan berlaku saat mencetak */
+@media print {
+  body {
+    /* Memastikan tidak ada margin default dari browser */
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Container utama untuk setiap barcode yang dicetak */
+  .barcode-print-container {
+    width: 60mm; /* Lebar 60mm */
+    height: 60mm; /* Tinggi 60mm */
+    overflow: hidden; /* Pastikan tidak ada konten yang tumpah */
+    display: flex;
+    flex-direction: column; /* Konten disusun vertikal */
+    justify-content: center; /* Pusatkan secara vertikal */
+    align-items: center; /* Pusatkan secara horizontal */
+    border: 0.5mm solid black; /* Batas opsional untuk melihat area cetak */
+    box-sizing: border-box; /* Padding dan border termasuk dalam width/height */
+    padding: 2mm; /* Sedikit padding agar konten tidak terlalu mepet */
+    font-family: Arial, sans-serif;
+    font-size: 8pt; /* Ukuran font lebih kecil untuk cetakan */
+    text-align: center;
+  }
+
+  .barcode-print-container h3 {
+    margin: 0;
+    padding: 0;
+    font-size: 9pt; /* Ukuran font lebih besar untuk nama item */
+    white-space: nowrap; /* Jangan memecah baris nama item */
+    overflow: hidden;
+    text-overflow: ellipsis; /* Tambahkan elipsis jika terlalu panjang */
+    max-width: 100%; /* Batasi lebar nama item */
+  }
+
+  .barcode-print-container p {
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+  }
+
+  .barcode-print-container svg {
+    margin: 2mm 0; /* Margin atas bawah untuk barcode */
+    display: block; /* Pastikan SVG menempati lebar penuh */
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Sembunyikan semua elemen lain saat mencetak */
+  body > *:not(.print-iframe):not(#root) {
+    display: none !important;
+  }
+
+  /* Khusus untuk iframe print */
+  .print-iframe {
+    display: block !important;
+    position: fixed; /* Penting agar tidak mengganggu layout utama */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+  }
+}
